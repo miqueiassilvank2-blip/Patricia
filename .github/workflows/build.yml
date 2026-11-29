@@ -32,7 +32,11 @@ jobs:
           from pathlib import Path
           gradle = Path("ChessEngineSupportLibrary/chessEngineSupportLibrary/build.gradle")
           text = gradle.read_text()
-          text = text.replace("android {", "android {\n    namespace 'com.kalab.chess.enginesupport'", 1)
+          text = text.replace(
+              "android {",
+              "android {\n    namespace 'com.kalab.chess.enginesupport'\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }",
+              1,
+          )
           gradle.write_text(text)
           PYCODE
           cp third_party/Patricia/LICENSE LICENSE-Patricia
