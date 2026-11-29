@@ -32,6 +32,24 @@ jobs:
           from pathlib import Path
           gradle = Path("ChessEngineSupportLibrary/chessEngineSupportLibrary/build.gradle")
           text = gradle.read_text()
+          replacements = {
+              "compileSdkVersion 28": "compileSdkVersion 35",
+              "buildToolsVersion '28.0.3'": "",
+          }
+          for expected, replacement in replacements.items():
+              count = text.count(expected)
+              if count != 1:
+                  raise SystemExit(
+                      f"Expected exactly one {expected!r} in {gradle}, found {count}; "
+                      "cannot safely adjust the OEX library SDK settings."
+                  )
+              text = text.replace(expected, replacement, 1)
+          for sdk_setting in ("minSdkVersion 24", "targetSdkVersion 28"):
+              if sdk_setting not in text:
+                  raise SystemExit(
+                      f"Expected {sdk_setting!r} in {gradle}; "
+                      "verify OEX library SDK compatibility before building."
+                  )
           text = text.replace(
               "android {",
               "android {\n    namespace 'com.kalab.chess.enginesupport'\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }",
