@@ -8,7 +8,8 @@ OUT="app/src/main/jniLibs/arm64-v8a/libpatricia.so"
 CLANG="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
 mkdir -p "$(dirname "$OUT")" build/patricia
 "$CLANG/aarch64-linux-android24-clang" -O3 -march=armv8-a -pthread -fPIC -c "$ENGINE/src/fathom/src/tbprobe.c" -o build/patricia/tbprobe.o
-"$CLANG/aarch64-linux-android24-clang++" -O3 -std=c++20 -ffast-math -march=armv8-a -pthread -fPIC -static-libstdc++ "$ENGINE/src/patricia.cpp" build/patricia/tbprobe.o -lm -ldl -Wl,-z,max-page-size=16384 -o "$OUT"
+ROOT="$(pwd)"; ENGINE_ABS="$(cd "$ENGINE" && pwd)"; OUT_ABS="$(realpath -m "$OUT")"
+(cd "$ENGINE_ABS" && "$CLANG/aarch64-linux-android24-clang++" -O3 -std=c++20 -ffast-math -march=armv8-a -pthread -fPIC -static-libstdc++ src/patricia.cpp "$ROOT/build/patricia/tbprobe.o" -lm -ldl -Wl,-z,max-page-size=16384 -o "$OUT_ABS")
 READELF="$CLANG/llvm-readelf"; [[ -x "$READELF" ]] || READELF=readelf
 echo "Dynamic dependencies for $OUT:"; "$READELF" -d "$OUT"
 needed="$("$READELF" -d "$OUT" | sed -n 's/.*Shared library: \[\([^]]*\)\].*/\1/p' | sort -u)"
