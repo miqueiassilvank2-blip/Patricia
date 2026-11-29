@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:label="Patricia 5.1" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="intent.chess.provider.ENGINE"/></intent-filter>
+            <meta-data android:name="chess.provider.engine.authority" android:value="org.patricia.oex.PatriciaEngineProvider"/>
+        </activity>
+        <provider android:name=".PatriciaEngineProvider" android:authorities="org.patricia.oex.PatriciaEngineProvider" android:exported="true"/>
+    </application>
+</manifest>
